@@ -2,23 +2,17 @@ name = "al-zahraa-wholesale"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
-# ملفات الواجهة (المتجر + لوحة الإدارة) تُخدم من مجلد public
-# أما /api/* و /img/* فيمرّان أولًا عبر الـ Worker
+# Storefront and admin static assets
 [assets]
 directory = "./public"
 binding = "ASSETS"
 run_worker_first = ["/api/*", "/img/*"]
 
-# قاعدة البيانات الأساسية Cloudflare D1
-# نفّذ: npx wrangler d1 create zahraa-db  ثم ضع database_id الناتج هنا
+# Cloudflare D1
 [[d1_databases]]
 binding = "DB"
-database_name = "zahraa-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_name = "al-zahraa-db"
+database_id = "258ad3e3-0330-41a1-b74d-705ab51206df"
 
 [observability]
 enabled = true
-
-# كلمة مرور الإدارة الأولى تُضبط كسر (Secret) وليس هنا:
-#   npx wrangler secret put ADMIN_PASSWORD
-# للتطوير المحلي ضعها في ملف .dev.vars
