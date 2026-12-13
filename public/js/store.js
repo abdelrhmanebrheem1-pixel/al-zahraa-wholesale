@@ -74,6 +74,7 @@ const optKey = (pid, opts) => pid + '|' + JSON.stringify(Object.keys(opts || {})
 const cartCount = () => cart.length;
 function updBadge() {
   const b = $('#cbadge'); if (b) { b.textContent = num(cartCount()); b.style.display = cartCount() ? '' : 'none'; }
+  const d = $('#dockCartCount'); if (d) { d.textContent = num(cartCount()); d.style.display = cartCount() ? '' : 'none'; }
   const t = $('#ctot'); if (t) t.textContent = cartCount() ? money(cartTotal()) : '';
 }
 function addToCart(p, qty, opts = {}) {
@@ -148,7 +149,7 @@ function shell() {
     ${wa ? `<a class="w" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ic('wa', 24)}</a>` : ''}
     ${S.phone ? `<a class="c" href="${telHref()}" aria-label="اتصال">${ic('phone', 22)}</a>` : ''}
   </div>`;
-  updBadge();
+  const mobileNav = document.createElement('nav'); mobileNav.className='mobile-dock'; mobileNav.setAttribute('aria-label','التنقل الرئيسي'); mobileNav.innerHTML=`<a href="#/" data-dock="home"><span>⌂</span><small>الرئيسية</small></a><a href="#/categories" data-dock="categories"><span>▦</span><small>الأقسام</small></a><a href="#/cart" data-dock="cart" class="dock-cart"><span>🛒<b id="dockCartCount">0</b></span><small>السلة</small></a><a href="#/products?featured=1" data-dock="favorites"><span>♡</span><small>المفضلة</small></a><a href="#/account" data-dock="account"><span>♙</span><small>حسابي</small></a>`; document.body.appendChild(mobileNav); updBadge();
 }
 
 /* ---------- بطاقة المنتج ---------- */
@@ -180,7 +181,7 @@ const secHead = (t, link, sub) => `<div class="sec-h"><div><h2>${t}</h2>${sub ? 
 /* ---------- الصفحات ---------- */
 const view = () => $('#view');
 function setTitle(t) { document.title = (t ? t + ' | ' : '') + S.store_name + ' | ' + S.store_name_en; }
-function nav(n) { document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.n === n)); $('#nav')?.classList.remove('open'); }
+function nav(n) { document.querySelectorAll('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.n === n)); document.querySelectorAll('.mobile-dock a').forEach((a) => a.classList.toggle('on', a.dataset.dock === n || (n === 'offers' && a.dataset.dock === 'categories') || (n === 'products' && a.dataset.dock === 'categories'))); $('#nav')?.classList.remove('open'); }
 const loading = () => { view().innerHTML = '<div class="boot">جارٍ التحميل…</div>'; };
 const errBox = (m) => { view().innerHTML = `<div class="wrap"><div class="empty"><div class="big">⚠️</div><h3>${esc(m)}</h3><a class="btn btn-p" href="#/">العودة للرئيسية</a></div></div>`; };
 
