@@ -200,8 +200,7 @@ async function pgHome() {
     <div class="wrap"><div class="hero-t">
       <span class="eyebrow">${esc(S.store_name_en)}</span>
       <h1>${esc(S.hero_title)}</h1><p>${esc(S.hero_subtitle)}</p>
-      <div class="cta"><a class="btn btn-g btn-lg" href="#/categories">${esc(S.hero_btn_text || 'تصفح الأقسام')} ${ic('arrow', 18)}</a>
-      <a class="btn btn-o btn-lg" href="#/products?offer=1">عروض وأسعار الجملة</a></div>
+      <!-- Hero buttons removed to keep the uploaded storefront artwork fully visible. -->
     </div>${hasImg ? '<div></div>' : `<div class="hero-art">${HERO_ART}</div>`}</div></section>
     <div class="wrap"><div class="trust">
       <div><i>${ic('tag', 22)}</i><b>أسعار جملة بشرائح كميات</b><span>السعر ينخفض كلما زادت الكمية</span></div>
