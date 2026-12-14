@@ -200,6 +200,41 @@ async function pgHome() {
     ${catGrid(CATS)}
   </div></section>`;
 }
+function catGrid(list) {
+  if (!list.length) return '<div class="empty">لا توجد أقسام بعد</div>';
+  return `<div class="cats">${list.map((c) => `<a class="cat fade ${c.image_id ? 'has' : ''}" href="#/products?cat=${c.id}">
+    <div class="cat-i">${c.image_id ? `<img loading="lazy" src="/img/${c.image_id}" alt="${esc(c.name)}">` : `<span>${esc(c.icon || '🧴')}</span>`}</div>
+    <div class="cat-t"><b>${esc(c.name)}</b><small>${num(c.n)} منتج</small></div></a>`).join('')}</div>`;
+}
+function featsHtml() {
+  let f = []; try { f = JSON.parse(S.features || '[]'); } catch { f = []; }
+  return `<div class="feats">${f.map((x) => `<div class="feat"><i>${esc(x.icon || '✨')}</i><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></div>`).join('')}</div>`;
+}
+function contactHtml() {
+  const items = [];
+  if (S.whatsapp) items.push(`<a class="cn wa" target="_blank" rel="noopener" href="${waBase()}"><span class="ci">${ic('wa', 24)}</span><div><small>واتساب</small><b>راسلنا الآن</b></div></a>`);
+  if (S.phone) items.push(`<a class="cn" href="${telHref()}"><span class="ci">${ic('phone', 24)}</span><div><small>اتصل بنا</small><b>${esc(S.phone)}</b></div></a>`);
+  if (S.email) items.push(`<a class="cn" href="mailto:${esc(S.email)}"><span class="ci">${ic('mail', 24)}</span><div><small>البريد الإلكتروني</small><b>${esc(S.email)}</b></div></a>`);
+  if (S.address) items.push(`<div class="cn"><span class="ci">${ic('pin', 24)}</span><div><small>العنوان</small><b style="direction:rtl">${esc(S.address)}</b></div></div>`);
+  items.push(`<a class="cn" href="#/products"><span class="ci">${ic('cart', 24)}</span><div><small>اطلب أونلاين</small><b>تصفح المنتجات وأضفها للسلة</b></div></a>`);
+  return `<div class="contact">${items.join('')}</div><div class="howto"><div>تصفّح المنتجات وأضفها للسلة بالكميات المطلوبة</div><div>راجع الإجمالي وأسعار الكميات تلقائيًا</div><div>أدخل بيانات التوصيل وأرسل الطلب</div><div>أرسل تفاصيل الطلب عبر واتساب ليتابعه فريقنا</div></div>`;
+}
+function pgCategories() {
+  nav('categories'); setTitle('الأقسام');
+  view().innerHTML = `<div class="wrap sec"><div class="crumbs"><a href="#/">الرئيسية</a> / الأقسام</div><h1 class="page-t">أقسام المنتجات</h1><div style="height:14px"></div>${catGrid(CATS)}</div>`;
+}
+function pgAbout() {
+  nav('about'); setTitle('من نحن');
+  view().innerHTML = `<div class="sec"><div class="wrap about"><div><div class="crumbs"><a href="#/">الرئيسية</a> / من نحن</div><h1 class="page-t">${esc(S.about_title)}</h1><p>${esc(S.about_text)}</p></div><div class="about-art">ز</div></div></div>
+  <section class="sec alt"><div class="wrap">${secHead('مميزات التعامل معنا')}${featsHtml()}</div></section>`;
+}
+function pgContact() {
+  nav('contact'); setTitle('تواصل معنا');
+  view().innerHTML = `<div class="wrap sec"><div class="crumbs"><a href="#/">الرئيسية</a> / تواصل معنا</div><h1 class="page-t">طرق التواصل والطلب</h1><div style="height:14px"></div>${contactHtml()}</div>`;
+}
+
+/* قائمة المنتجات */
+let listState = null;
 async function pgProducts(q, append = false) {
   nav(q.get('offer') === '1' ? 'offers' : 'products');
   const cat = q.get('cat') || '';
