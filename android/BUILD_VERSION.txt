@@ -1,0 +1,3 @@
+Al Zahraa Wholesale Android release 1.0.1
+minSdkVersion=24
+versionCode=2
