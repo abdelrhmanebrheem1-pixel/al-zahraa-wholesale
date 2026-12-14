@@ -92,10 +92,8 @@ function addToCart(p, qty, opts = {}) {
 }
 
 /* ---------- الهيكل ---------- */
-const logoHtml = () => (S.logo_image_id
-  ? `<img src="/img/${esc(S.logo_image_id)}" alt="${esc(S.store_name)}">`
-  : `<span class="logo-mark">ز</span>`) + `<span class="logo-t"><b>${esc(S.store_name)}</b><small>${esc(S.store_name_en)}</small></span>`;
-const telHref = () => (S.phone ? 'tel:' + String(S.phone).replace(/[^\d+]/g, '') : '');
+const ZAHRAA_LOGO_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 931 663\" role=\"img\" aria-label=\"الزهراء للوازم الصيدليات ومستحضرات التجميل\"><path fill=\"#d52e20\" fill-rule=\"evenodd\" d=\"M322,462 L318,469 L317,477 L312,486 L307,508 L308,523 L312,527 L316,528 L324,527 L328,523 L334,512 L335,506 L334,504 L330,510 L327,512 L322,512 L316,505 L316,478 L320,471Z M185,389 L176,413 L172,430 L172,444 L179,451 L189,450 L195,444 L200,430 L199,427 L192,435 L187,435 L181,430 L180,407Z M193,215 L185,212 L174,214 L161,222 L147,236 L137,253 L127,280 L128,291 L138,299 L140,303 L121,322 L114,332 L106,349 L105,357 L109,355 L113,349 L128,334 L144,322 L171,307 L203,293 L210,286 L217,268 L217,262 L213,262 L191,272 L167,273 L159,272 L149,268 L142,261 L145,256 L154,249 L166,244 L175,244 L185,249 L196,228 L196,219Z M393,221 L390,212 L386,208 L376,208 L368,217 L360,232 L357,241 L356,253 L353,257 L351,256 L346,244 L337,233 L314,215 L306,211 L304,211 L301,214 L295,229 L298,236 L311,245 L313,245 L318,240 L321,240 L325,243 L342,265 L346,281 L348,282 L350,281 L357,265 L361,251 L362,234 L365,227 L371,222 L378,222 L381,224 L385,234 L387,235 L392,228Z M596,206 L590,213 L579,238 L579,244 L589,255 L609,271 L612,275 L616,275 L632,240 L631,236 L619,224 L608,216 L598,206Z M611,97 L608,100 L608,107 L614,117 L614,122 L612,124 L608,124 L602,120 L596,99 L593,96 L591,98 L590,103 L594,118 L594,127 L589,130 L578,130 L571,124 L570,104 L568,106 L566,116 L566,129 L568,134 L573,139 L584,139 L592,133 L594,128 L598,129 L603,133 L608,133 L612,131 L618,120 L618,109Z M497,91 L489,112 L484,132 L484,146 L486,150 L492,154 L497,154 L504,150 L511,137 L511,131 L502,138 L498,137 L493,132 L492,112Z M446,89 L438,88 L431,90 L398,104 L392,112 L392,115 L388,122 L387,131 L393,130 L421,118 L425,118 L426,121 L403,140 L373,155 L383,155 L392,153 L415,143 L423,137 L431,129 L441,111 L446,96Z M249,52 L245,55 L234,77 L232,89 L240,145 L246,219 L256,294 L257,355 L253,380 L254,384 L265,366 L270,350 L274,324 L275,282 L273,251 L266,199 L259,121 L261,119 L263,119 L267,124 L270,125 L271,117 L260,86 L254,61Z M850,291 L843,270 L833,248 L804,204 L777,172 L703,94 L685,70 L677,50 L677,30 L672,37 L664,55 L659,75 L659,86 L665,105 L666,116 L672,138 L682,189 L684,193 L696,254 L698,258 L708,313 L710,336 L703,344 L682,355 L671,359 L653,363 L630,362 L615,356 L610,351 L604,341 L597,323 L593,320 L588,327 L582,344 L580,357 L595,390 L601,410 L603,422 L602,430 L595,438 L575,450 L524,474 L496,485 L463,493 L424,494 L411,491 L390,480 L379,468 L371,452 L367,434 L368,409 L372,394 L376,389 L392,385 L410,377 L452,378 L468,376 L495,370 L513,364 L535,352 L548,339 L561,318 L569,297 L571,284 L570,271 L565,261 L556,252 L537,245 L486,244 L460,239 L448,233 L443,227 L442,221 L440,220 L435,229 L429,252 L408,269 L395,285 L381,320 L378,333 L377,355 L363,356 L353,354 L337,346 L332,340 L321,315 L319,313 L316,314 L309,330 L304,347 L306,355 L318,381 L326,409 L326,422 L324,426 L317,432 L302,441 L263,460 L211,480 L191,485 L174,487 L156,487 L141,485 L127,480 L113,471 L104,461 L98,451 L93,437 L91,426 L91,404 L98,379 L97,372 L85,402 L77,438 L77,468 L79,478 L84,492 L92,505 L102,515 L119,524 L144,528 L167,527 L208,518 L270,493 L302,473 L315,462 L329,444 L335,430 L339,410 L340,392 L342,390 L365,391 L367,393 L362,406 L355,437 L354,475 L356,487 L363,505 L369,514 L383,526 L391,530 L410,535 L447,535 L465,531 L500,520 L547,500 L581,478 L596,463 L608,442 L613,422 L614,410 L617,404 L647,403 L671,396 L686,388 L698,379 L711,365 L717,355 L721,345 L723,332 L723,296 L714,231 L697,152 L699,150 L752,205 L784,242 L796,258 L815,288 L828,317 L836,346 L838,376 L831,404 L831,409 L835,406 L844,387 L850,367 L854,345 L854,313Z M444,287 L454,296 L460,306 L463,315 L463,319 L460,322 L447,330 L424,340 L419,340 L408,335 L395,324 L391,317 L391,311 L416,289 L426,285 L439,285Z M466,339 L466,335 L473,318 L476,305 L477,280 L518,280 L535,283 L545,288 L553,296 L557,303 L555,310 L543,320 L517,332 L495,338 L475,341 L468,341Z\"/><path fill=\"#32227d\" fill-rule=\"evenodd\" d=\"M732,594 L729,592 L714,593 L710,591 L707,587 L703,587 L700,583 L695,581 L691,577 L682,575 L680,572 L673,576 L670,576 L669,571 L676,568 L673,565 L669,565 L665,569 L655,569 L649,572 L648,574 L647,573 L643,575 L609,574 L604,572 L568,573 L564,571 L560,574 L548,574 L545,572 L545,570 L540,574 L536,572 L532,574 L524,571 L522,573 L508,573 L496,569 L479,569 L469,573 L446,573 L438,574 L435,576 L427,576 L423,574 L416,581 L408,580 L402,574 L393,576 L381,575 L378,577 L368,575 L366,577 L364,576 L361,578 L355,577 L353,575 L338,574 L334,576 L316,578 L304,573 L300,573 L289,578 L288,577 L274,581 L268,577 L269,574 L267,572 L260,573 L258,571 L253,571 L249,569 L244,572 L237,571 L231,574 L222,574 L222,576 L217,580 L213,581 L209,585 L203,586 L200,590 L191,591 L189,594 L180,594 L182,596 L183,594 L186,594 L188,596 L188,599 L191,600 L194,605 L194,608 L188,614 L185,623 L190,623 L198,629 L196,635 L197,640 L200,643 L199,644 L214,646 L216,643 L223,644 L223,647 L242,647 L245,645 L252,647 L257,645 L261,648 L267,648 L269,652 L268,653 L270,654 L281,651 L302,651 L306,653 L329,652 L335,653 L338,657 L344,655 L351,655 L353,653 L361,654 L364,657 L368,655 L379,656 L385,652 L415,652 L418,654 L431,654 L433,652 L437,652 L439,654 L445,654 L448,652 L462,649 L476,650 L477,652 L485,651 L489,652 L492,656 L495,656 L499,651 L504,651 L507,649 L514,649 L519,652 L545,649 L558,653 L560,651 L587,651 L591,649 L604,650 L608,647 L615,648 L618,645 L621,645 L626,649 L649,649 L657,654 L675,652 L676,653 L678,651 L691,651 L698,649 L706,650 L703,649 L703,645 L700,643 L702,641 L708,640 L708,636 L703,636 L701,632 L705,629 L717,630 L717,628 L720,626 L718,625 L717,620 L719,617 L725,616 L724,614 L726,612 L703,610 L699,606 L699,601 L702,599 L710,598 L719,599 L722,598 L724,595Z M629,595 L633,598 L633,620 L625,625 L619,624 L618,635 L614,638 L611,637 L609,634 L609,624 L612,616 L615,613 L616,601 L623,595Z M636,590 L640,587 L643,589 L646,586 L649,586 L653,592 L652,603 L654,599 L660,595 L665,595 L672,599 L670,600 L670,612 L672,613 L673,588 L675,586 L678,586 L681,592 L680,601 L682,613 L683,589 L686,586 L689,586 L692,592 L692,620 L688,624 L687,623 L670,625 L666,634 L662,637 L657,637 L655,629 L660,625 L656,622 L655,623 L654,621 L652,621 L649,624 L644,623 L642,632 L636,637 L632,637 L630,629 L635,624 L634,622 L636,621 L637,614 L636,603 L638,599 L636,596Z M480,608 L482,603 L485,601 L489,604 L489,612 L496,613 L497,600 L495,602 L493,600 L486,599 L485,591 L489,589 L494,589 L498,592 L498,597 L504,597 L504,589 L507,586 L509,586 L512,589 L513,593 L512,607 L514,610 L515,606 L512,599 L520,596 L523,600 L524,613 L525,612 L523,611 L525,607 L525,588 L527,586 L530,586 L533,588 L534,598 L535,596 L542,596 L546,599 L549,604 L551,613 L551,599 L553,597 L557,596 L561,599 L561,612 L561,599 L565,596 L570,597 L572,595 L579,595 L583,598 L585,613 L586,589 L589,586 L592,586 L594,589 L596,586 L600,586 L603,591 L603,621 L599,624 L597,624 L594,620 L589,624 L559,624 L563,628 L563,631 L559,635 L552,635 L548,629 L550,624 L537,624 L533,621 L528,624 L523,624 L526,628 L526,631 L522,635 L515,635 L511,629 L514,625 L513,624 L509,624 L504,621 L497,625 L486,623 L482,619Z M575,606 L571,608 L571,613 L576,613Z M533,604 L533,615 L535,613 L542,613 L541,608Z M342,632 L344,627 L347,625 L350,617 L350,602 L352,600 L357,601 L359,613 L359,600 L362,596 L368,596 L365,589 L369,586 L372,586 L375,589 L374,595 L378,596 L382,601 L382,613 L392,613 L391,608 L385,606 L382,602 L385,596 L390,596 L396,599 L400,605 L402,613 L403,600 L405,597 L411,598 L413,610 L413,600 L417,596 L420,598 L424,596 L427,596 L429,598 L433,596 L437,599 L437,612 L441,599 L447,595 L452,595 L458,600 L460,597 L469,595 L474,599 L474,623 L470,633 L466,637 L461,637 L457,632 L459,631 L462,624 L457,620 L455,623 L451,624 L358,624 L354,633 L350,637 L345,637Z M465,606 L463,609 L464,613 L466,612Z M373,606 L370,606 L368,608 L368,613 L373,612Z M342,586 L345,589 L345,621 L343,623 L339,623 L337,621 L333,624 L317,623 L314,619 L313,607 L316,601 L321,604 L322,613 L329,612 L329,600 L320,600 L317,597 L317,592 L321,589 L327,589 L330,591 L330,597 L337,597 L337,589 L340,586Z M404,585 L411,586 L414,589 L414,592 L411,596 L404,596 L400,592 L401,588Z M306,589 L307,600 L305,606 L307,611 L305,615 L306,621 L304,624 L300,624 L297,620 L294,624 L291,625 L286,623 L269,624 L269,631 L265,635 L261,631 L262,624 L235,624 L238,626 L239,629 L236,635 L230,635 L226,632 L225,627 L227,624 L225,625 L224,629 L218,633 L211,631 L208,627 L206,619 L207,609 L209,607 L214,609 L216,622 L218,619 L217,593 L218,588 L220,586 L224,586 L226,588 L226,613 L228,612 L228,600 L231,596 L237,599 L237,612 L239,609 L240,600 L244,596 L252,595 L257,600 L256,606 L258,613 L268,613 L265,607 L260,606 L258,604 L257,599 L259,596 L266,595 L270,598 L276,606 L276,612 L278,612 L278,598 L280,596 L277,595 L276,588 L279,585 L287,586 L289,588 L292,586 L295,586 L297,588 L300,586 L304,586Z M289,593 L285,597 L282,596 L284,596 L287,599 L287,612 L289,612 L290,607Z\"/></svg>";
+const logoHtml = () => `<span class="logo-art">${ZAHRAA_LOGO_SVG}</span>`;const telHref = () => (S.phone ? 'tel:' + String(S.phone).replace(/[^\d+]/g, '') : '');
 const waBase = () => (S.whatsapp ? 'https://wa.me/' + S.whatsapp : '');
 const lowStock = (p) => p.stock != null && p.stock <= Math.max(20, p.min_qty * 3);
 function stockChip(p) {
@@ -194,68 +192,14 @@ const HERO_ART = `<svg viewBox="0 0 400 300" fill="none" aria-hidden="true"><cir
 
 async function pgHome() {
   nav('home'); setTitle('');
-  const hasImg = !!S.hero_image_id;
-  const totalP = CATS.reduce((s, c) => s + (c.n || 0), 0);
-  view().innerHTML = `<section class="hero ${hasImg ? 'has-img' : ''}" ${hasImg ? `style="background-image:url('/img/${esc(S.hero_image_id)}')"` : ''}>
-    <div class="wrap"><div class="hero-t">
-      <span class="eyebrow">${esc(S.store_name_en)}</span>
-      <h1>${esc(S.hero_title)}</h1><p>${esc(S.hero_subtitle)}</p>
-      <!-- Hero buttons removed to keep the uploaded storefront artwork fully visible. -->
-    </div>${hasImg ? '<div></div>' : `<div class="hero-art">${HERO_ART}</div>`}</div></section>
-    <div class="wrap"><div class="trust">
-      <div><i>${ic('tag', 22)}</i><b>أسعار جملة بشرائح كميات</b><span>السعر ينخفض كلما زادت الكمية</span></div>
-      <div><i>${ic('pack', 22)}</i><b>عبوات وكراتين كاملة</b><span>اطلب بالقطعة أو بالكرتونة</span></div>
-      <div><i>${ic('truck', 22)}</i><b>توصيل للمحافظات</b><span>نرتب الشحن حسب عنوانك</span></div>
-      <div><i>${ic('check', 22)}</i><b>${totalP ? `${num(totalP)} منتج في ${num(CATS.length)} قسمًا` : 'متابعة كاملة للطلب'}</b><span>تتبّع حالة طلبك بسهولة</span></div>
-    </div></div>
-    ${BANNERS.length ? `<div class="wrap" style="margin-top:26px"><div class="banners">${BANNERS.map((b) => `<a class="banner ${b.image_id ? 'img' : ''}" href="${esc(b.link || '#/products')}" ${b.image_id ? `style="background-image:url('/img/${b.image_id}')"` : ''}><h3>${esc(b.title)}</h3>${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ''}${b.btn_text ? `<span>${esc(b.btn_text)} ${ic('arrow', 14)}</span>` : ''}</a>`).join('')}</div></div>` : ''}
-    <section class="sec"><div class="wrap">${secHead('أقسام المنتجات', '#/categories', 'اختر القسم الذي تحتاجه وتصفّح أسعار الجملة')}${catGrid(CATS)}</div></section>
-    <div id="hsecs"><section class="sec alt"><div class="wrap">${skel(4)}</div></section></div>
-    <section class="sec alt"><div class="wrap about"><div><span class="eyebrow dk">من نحن</span><div class="sec-h" style="margin-bottom:12px"><h2>${esc(S.about_title)}</h2></div><p>${esc(S.about_text)}</p><div style="margin-top:18px"><a class="btn btn-p" href="#/about">اعرف المزيد</a></div></div><div class="about-art"><span>ز</span></div></div></section>
-    <section class="sec"><div class="wrap">${secHead('مميزات التعامل معنا')}${featsHtml()}</div></section>
-    <section class="sec alt"><div class="wrap">${secHead('طرق التواصل والطلب', null, 'أربع خطوات بسيطة من التصفح حتى استلام الطلب')}${contactHtml()}</div></section>`;
-  try {
-    const h = await api('/api/home');
-    const parts = [['المنتجات الأكثر طلبًا', h.popular, '#/products?sort=popular', '', 'الأعلى مبيعًا بين عملائنا'], ['أحدث المنتجات', h.newest, '#/products?sort=new', 'alt', 'وصل حديثًا إلى المخزن'], ['عروض وأسعار الجملة', h.offers, '#/products?offer=1', '', 'خصومات وشرائح كميات'], ['منتجات مميزة', h.featured, '#/products?featured=1', 'alt', 'اختيارات فريق المبيعات']];
-    const html = parts.filter((x) => x[1].length).map(([t, a, l, c, sub]) => `<section class="sec ${c}"><div class="wrap">${secHead(t, l, sub)}${grid(a)}</div></section>`).join('');
-    $('#hsecs').innerHTML = html || '';
-  } catch (e) { $('#hsecs').innerHTML = `<div class="wrap"><p class="note warn">${esc(e.message)}</p></div>`; }
+  view().innerHTML = `<section class="brand-hero" aria-label="الزهراء للوازم الصيدليات ومستحضرات التجميل">
+    <div class="brand-hero-inner">${logoHtml()}</div>
+  </section>
+  <section class="sec category-only"><div class="wrap">
+    ${secHead('أقسام المنتجات')}
+    ${catGrid(CATS)}
+  </div></section>`;
 }
-function catGrid(list) {
-  if (!list.length) return '<div class="empty">لا توجد أقسام بعد</div>';
-  return `<div class="cats">${list.map((c) => `<a class="cat fade ${c.image_id ? 'has' : ''}" href="#/products?cat=${c.id}">
-    <div class="cat-i">${c.image_id ? `<img loading="lazy" src="/img/${c.image_id}" alt="${esc(c.name)}">` : `<span>${esc(c.icon || '🧴')}</span>`}</div>
-    <div class="cat-t"><b>${esc(c.name)}</b><small>${num(c.n)} منتج</small></div></a>`).join('')}</div>`;
-}
-function featsHtml() {
-  let f = []; try { f = JSON.parse(S.features || '[]'); } catch { f = []; }
-  return `<div class="feats">${f.map((x) => `<div class="feat"><i>${esc(x.icon || '✨')}</i><h4>${esc(x.title)}</h4><p>${esc(x.text)}</p></div>`).join('')}</div>`;
-}
-function contactHtml() {
-  const items = [];
-  if (S.whatsapp) items.push(`<a class="cn wa" target="_blank" rel="noopener" href="${waBase()}"><span class="ci">${ic('wa', 24)}</span><div><small>واتساب</small><b>راسلنا الآن</b></div></a>`);
-  if (S.phone) items.push(`<a class="cn" href="${telHref()}"><span class="ci">${ic('phone', 24)}</span><div><small>اتصل بنا</small><b>${esc(S.phone)}</b></div></a>`);
-  if (S.email) items.push(`<a class="cn" href="mailto:${esc(S.email)}"><span class="ci">${ic('mail', 24)}</span><div><small>البريد الإلكتروني</small><b>${esc(S.email)}</b></div></a>`);
-  if (S.address) items.push(`<div class="cn"><span class="ci">${ic('pin', 24)}</span><div><small>العنوان</small><b style="direction:rtl">${esc(S.address)}</b></div></div>`);
-  items.push(`<a class="cn" href="#/products"><span class="ci">${ic('cart', 24)}</span><div><small>اطلب أونلاين</small><b>تصفح المنتجات وأضفها للسلة</b></div></a>`);
-  return `<div class="contact">${items.join('')}</div><div class="howto"><div>تصفّح المنتجات وأضفها للسلة بالكميات المطلوبة</div><div>راجع الإجمالي وأسعار الكميات تلقائيًا</div><div>أدخل بيانات التوصيل وأرسل الطلب</div><div>أرسل تفاصيل الطلب عبر واتساب ليتابعه فريقنا</div></div>`;
-}
-function pgCategories() {
-  nav('categories'); setTitle('الأقسام');
-  view().innerHTML = `<div class="wrap sec"><div class="crumbs"><a href="#/">الرئيسية</a> / الأقسام</div><h1 class="page-t">أقسام المنتجات</h1><div style="height:14px"></div>${catGrid(CATS)}</div>`;
-}
-function pgAbout() {
-  nav('about'); setTitle('من نحن');
-  view().innerHTML = `<div class="sec"><div class="wrap about"><div><div class="crumbs"><a href="#/">الرئيسية</a> / من نحن</div><h1 class="page-t">${esc(S.about_title)}</h1><p>${esc(S.about_text)}</p></div><div class="about-art">ز</div></div></div>
-  <section class="sec alt"><div class="wrap">${secHead('مميزات التعامل معنا')}${featsHtml()}</div></section>`;
-}
-function pgContact() {
-  nav('contact'); setTitle('تواصل معنا');
-  view().innerHTML = `<div class="wrap sec"><div class="crumbs"><a href="#/">الرئيسية</a> / تواصل معنا</div><h1 class="page-t">طرق التواصل والطلب</h1><div style="height:14px"></div>${contactHtml()}</div>`;
-}
-
-/* قائمة المنتجات */
-let listState = null;
 async function pgProducts(q, append = false) {
   nav(q.get('offer') === '1' ? 'offers' : 'products');
   const cat = q.get('cat') || '';
