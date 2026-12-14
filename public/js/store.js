@@ -204,7 +204,7 @@ function catGrid(list) {
   if (!list.length) return '<div class="empty">لا توجد أقسام بعد</div>';
   return `<div class="cats">${list.map((c) => `<a class="cat fade ${c.image_id ? 'has' : ''}" href="#/products?cat=${c.id}">
     <div class="cat-i">${c.image_id ? `<img loading="lazy" src="/img/${c.image_id}" alt="${esc(c.name)}">` : `<span>${esc(c.icon || '🧴')}</span>`}</div>
-    <div class="cat-t"><b>${esc(c.name)}</b><small>${num(c.n)} منتج</small></div></a>`).join('')}</div>`;
+    <div class="cat-t"><b>${esc(c.name)}</b>${c.n ? `<small>${num(c.n)} منتج</small>` : ''}</div></a>`).join('')}</div>`;
 }
 function featsHtml() {
   let f = []; try { f = JSON.parse(S.features || '[]'); } catch { f = []; }
