@@ -198,7 +198,23 @@ async function pgHome() {
   <section class="sec category-only"><div class="wrap">
     ${secHead('أقسام المنتجات')}
     ${catGrid(CATS)}
+  </div></section>
+  <section class="sec" id="home-products"><div class="wrap">
+    ${secHead('كل المنتجات', '#/products', 'تصفح جميع المنتجات المتاحة في المتجر')}
+    <div class="note">جارٍ تحميل المنتجات…</div>
   </div></section>`;
+  try {
+    const r = await api('/api/products?limit=200&page=1&sort=new');
+    const section = $('#home-products .wrap');
+    if (!section) return;
+    section.innerHTML = `${secHead('كل المنتجات', '#/products', 'تصفح جميع المنتجات المتاحة في المتجر')}
+      <p class="note" style="margin-bottom:12px">${num(r.total)} منتج متاح</p>
+      ${r.products.length ? grid(r.products) : '<div class="empty">لا توجد منتجات منشورة حاليًا</div>'}`;
+  } catch (e) {
+    const section = $('#home-products .wrap');
+    if (section) section.innerHTML = `${secHead('كل المنتجات', '#/products')}
+      <p class="note warn">${esc(e.message || 'تعذر تحميل المنتجات')}</p>`;
+  }
 }
 function catGrid(list) {
   if (!list.length) return '<div class="empty">لا توجد أقسام بعد</div>';
