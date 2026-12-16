@@ -252,7 +252,7 @@ async function pgProducts(q, append = false) {
     <div id="plist">${skel(8)}</div></div>`;
   }
   const sp = new URLSearchParams(); ['cat', 'q', 'min', 'max', 'sort', 'offer', 'featured'].forEach((k) => q.get(k) && sp.set(k, q.get(k)));
-  sp.set('page', page); sp.set('limit', 24);
+  sp.set('page', page); sp.set('limit', 200);
   try {
     const r = await api('/api/products?' + sp);
     const box = $('#plist');
