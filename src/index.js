@@ -217,11 +217,21 @@ const shape = (r, tiers = [], images) => ({
 });
 async function attachTiers(env, rows) {
   if (!rows.length) return [];
-  const ids = rows.map((r) => r.id);
-  const t = (await env.DB.prepare(
-    `SELECT product_id,min_qty,price FROM tiers WHERE product_id IN (${ids.map(() => '?').join(',')}) ORDER BY min_qty`
-  ).bind(...ids).all()).results;
-  return rows.map((r) => shape(r, t.filter((x) => x.product_id === r.id).map(({ min_qty, price }) => ({ min_qty, price }))));
+  // Split large catalogs into safe D1 bind-variable batches.
+  const tierRows = [];
+  for (let i = 0; i < rows.length; i += 80) {
+    const ids = rows.slice(i, i + 80).map((r) => r.id);
+    const batch = (await env.DB.prepare(
+      `SELECT product_id,min_qty,price FROM tiers WHERE product_id IN (${ids.map(() => '?').join(',')}) ORDER BY min_qty`
+    ).bind(...ids).all()).results;
+    tierRows.push(...batch);
+  }
+  const byProduct = new Map();
+  for (const t of tierRows) {
+    if (!byProduct.has(t.product_id)) byProduct.set(t.product_id, []);
+    byProduct.get(t.product_id).push({ min_qty: t.min_qty, price: t.price });
+  }
+  return rows.map((r) => shape(r, byProduct.get(r.id) || []));
 }
 const PCOLS = `p.*, c.name AS category_name,
   (SELECT image_id FROM product_images WHERE product_id=p.id ORDER BY sort_order,id LIMIT 1) AS image_id`;
